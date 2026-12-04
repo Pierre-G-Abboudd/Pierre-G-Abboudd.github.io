@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierre Abboud Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a student's analytics portfolio for a professor and recruiters
+   IDEA an engineering datasheet: each project is a spec panel with its own chart
+   PICTURE a full-width forecast chart from the featured project, then one chart per project card
+   COLOUR white ground, cobalt title strip, black ink, pale cobalt panels, orange for actuals
+   TYPE Space Grotesk 600 display + Inter text
+   LAYOUT cobalt band with name and bio, chart full width beneath; cards in two columns, one on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ecff);--mut:light-dark(#4a5170,#a6aed0);--cob:light-dark(#1240e0,#7d98ff);--band:light-dark(#1240e0,#13246e);--pale:light-dark(#eef2ff,#121933);--line:light-dark(#d3dbf6,#28315a);--org:light-dark(#e8560f,#ff8a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--cob)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;padding-bottom:clamp(36px,5vw,72px)}
+.nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;margin-bottom:clamp(32px,5vw,64px)}
+.nav b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.nav div{display:flex;flex-wrap:wrap;gap:4px 20px}
+.nav a{color:#fff;text-decoration:none;opacity:.9;padding:10px 0}
+.nav a:hover,.nav a:focus-visible{opacity:1;text-decoration:underline}
+.top h1{font-size:clamp(44px,7vw,80px);margin-bottom:14px}
+.role{font-size:clamp(18px,2vw,22px);font-weight:500;margin-bottom:18px;opacity:.95}
+.top p{color:#e4e9ff;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:#fff;color:#0b1a6e;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.btn:focus-visible{outline:3px solid #ffb38a;outline-offset:2px}
+.note{margin-top:28px;font-size:13px;color:#cfd8ff}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <b>Pierre Abboud</b>
+      <div><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    </nav>
+    <h1>Pierre Abboud</h1>
+    <div class="role">MS Business Analytics student at the University of Houston, headed for consulting</div>
+    <p>I use R, Excel and Tableau to build models and dashboards that help organizations answer practical questions, then turn the results into clear recommendations a client can act on.</p>
+    <div class="btns"><a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+  </div>
+</header>
+
+<style>
+.feat{background:var(--pale)}
+.fhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:24px}
+.kick{color:var(--cob);font-weight:600;margin-bottom:8px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.figs div{padding:12px 12px 0 0}
+.figs b{display:block;font:600 clamp(24px,3vw,32px)/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.figs span{font-size:13px;color:var(--mut)}
+.charts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.chart{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:18px 18px 10px}
+.chart h3{font-size:18px;margin-bottom:4px}
+.chart .sub{font-size:13px;color:var(--mut);margin:0 0 10px}
+#fitFig{min-height:270px}
+.eff .row{grid-template-columns:11em minmax(0,1fr) 3.5em;margin:14px 0}
+.eff .row .bar{height:22px}
+.fbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin-top:28px}
+.fbody h3{font-size:17px;margin-bottom:6px}
+.fbody p{font-size:15px;color:var(--mut);margin:0}
+.feat .chips{margin-top:24px}
+@media(max-width:1000px){.fbody{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.fhead,.charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.fbody{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.eff .row{grid-template-columns:8.5em minmax(0,1fr) 3em}}
+</style>
+<section class="band feat" aria-labelledby="ft">
+  <div class="wrap">
+    <div class="fhead">
+      <div>
+        <div class="kick">Featured project · BZAN 6351, Fall 2026</div>
+        <h2 id="ft">Predicting hospital length of stay for patients with diabetes</h2>
+      </div>
+      <div class="figs">
+        <div><b>60,856</b><span>patients after cleaning</span></div>
+        <div><b>1,023</b><span>predictor combinations tested</span></div>
+        <div><b>2.19 days</b><span>avg. error vs. 2.31 baseline</span></div>
+      </div>
+    </div>
+    <div class="charts">
+      <div class="chart">
+        <h3>Fit levels off after 4 predictors</h3>
+        <p class="sub">Best adjusted R² for each number of predictors. Orange marks the chosen model, which reaches 94% of the full model's fit.</p>
+        <div class="fig" id="fitFig"><svg id="fitSvg" role="img" aria-label="Column chart: best adjusted R-squared rises from 0.060 with 1 predictor to 0.084 with 4, then only to 0.089 with all 10"></svg></div>
+      </div>
+      <div class="chart eff">
+        <h3>What adds days to a stay</h3>
+        <p class="sub">Extra days in the final model, other factors held constant. All p &lt; 0.001.</p>
+        <div id="effects"></div>
+        <p class="sub" style="margin-top:14px">Diagnoses add up: a patient with 9 diagnoses stays about 2.9 days longer than one with 1.</p>
+      </div>
+    </div>
+    <div class="fbody">
+      <div><h3>The question</h3><p>Misjudging how long patients stay means beds run out or sit empty. Can information known at admission predict length of stay for patients with diabetes, who are in about 1 in 4 adult hospital stays?</p></div>
+      <div><h3>How I approached it</h3><p>Cleaned 101,766 stays from 130 U.S. hospitals down to one stay per patient, kept only variables known on arrival, and fit a multiple linear regression in R on an 80/20 train/test split.</p></div>
+      <div><h3>What I found</h3><p>Four predictors (diagnoses, primary diagnosis, admission source, age) matched the full model: 2.19 vs. 2.18 days average error. The model explains about 9% of the variation, so it suits forecasting bed demand for groups of patients better than single stays.</p></div>
+      <div><h3>What I recommended</h3><p>Plan 1 to 3 extra bed days for high-risk admissions, build the estimate into admission since the data is already collected, and re-forecast after day 1 or 2 using test results and treatment.</p></div>
+    </div>
+    <div class="chips"><span>R</span><span>ggplot2</span><span>Multiple linear regression</span><span>Model selection</span><span>R Markdown</span><span>PowerPoint</span></div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.card{border:1px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.tag{font-size:13px;color:var(--mut)}
+.card p{font-size:15px;margin:0}
+.card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;font-size:15px}
+.card dt{font-weight:600}.card dd{margin:0;color:var(--mut)}
+.viz{background:var(--pale);border-radius:6px;padding:14px;min-height:190px}
+.viz .fig{min-height:190px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.row .bar{height:14px;background:var(--cob);border-radius:2px}
+.row .bar.alt{background:var(--org)}
+.row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chips span{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+.tier{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.tier i{display:block;height:14px}.tier i span{display:block;height:100%;border-radius:2px}
+.tier b{font-weight:600;text-align:right}
+.cut{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.cut:first-child{border-top:0}
+.cut>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin-bottom:6px}
+.units{display:grid;grid-template-columns:repeat(43,minmax(0,1fr));gap:2px;height:16px}
+.units i{background:var(--cob);border-radius:1px}.units i.m{background:var(--org)}
+.pair{padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.pair:first-child{border-top:0}
+.pair .pb{display:grid;grid-template-columns:minmax(0,1fr) 3em 4.5em;gap:10px;align-items:center;margin-top:4px}
+.pair .pb i{display:block;height:12px;background:var(--cob);border-radius:2px}
+.pair .pb b{text-align:right;font-variant-numeric:tabular-nums}
+.pair .pb span{color:var(--mut);font-size:13px;white-space:nowrap}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card:last-child{grid-column:1/-1}}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.row{grid-template-columns:7.5em minmax(0,1fr) 3em}}
+</style>
+<section class="band" id="projects" aria-labelledby="pt">
+  <div class="wrap">
+    <h2 id="pt">More projects</h2>
+    <p style="color:var(--mut);margin-top:10px">Each one starts with a business question and ends with a recommendation someone could act on.</p>
+    <div class="grid">
+
+      <article class="card">
+        <div class="tag">Business case analysis · BZAN 6351, Fall 2026</div>
+        <h3>Designing real-time card fraud detection for Capital One</h3>
+        <div class="viz" aria-label="Decision flow: a random forest risk score routes each transaction to approve, approve and alert, verify by text, or decline and review">
+          <div style="font-size:13px;color:var(--mut);margin-bottom:10px">Each card transaction gets a random forest fraud score from 0 to 1, which sets the decision</div>
+          <div class="tier"><i><span style="width:25%;background:color-mix(in srgb,var(--cob) 45%,transparent)"></span></i><span>Low risk</span><b>Approve</b></div>
+          <div class="tier"><i><span style="width:50%;background:var(--cob)"></span></i><span>Medium</span><b>Approve and alert</b></div>
+          <div class="tier"><i><span style="width:75%;background:color-mix(in srgb,var(--cob),var(--org))"></span></i><span>High</span><b>Verify by text</b></div>
+          <div class="tier"><i><span style="width:100%;background:var(--org)"></span></i><span>Very high</span><b>Decline and review</b></div>
+          <p style="font-size:14px;margin:12px 0 0">Customer replies and disputes flow back as new training labels.</p>
+        </div>
+        <dl>
+          <dt>Problem</dt><dd>Card fraud cost $33.4B worldwide in 2024, 42% of it in the US. Customers carry $0 liability, so the bank absorbs every loss.</dd>
+          <dt>Approach</dt><dd>Defined features and the fraud target, planned fixes for rare, delayed and noisy labels, and compared logistic regression with random forest.</dd>
+          <dt>Advice</dt><dd>Random forest as the primary model, thresholds set by financial cost rather than accuracy, a phased rollout, and monitoring for drift and fairness.</dd>
+        </dl>
+        <div class="chips"><span>Case analysis</span><span>Classification</span><span>Random forest</span><span>Responsible AI</span><span>PowerPoint</span></div>
+      </article>
+
+      <article class="card">
+        <div class="tag">Classification · BZAN 6351, Fall 2026</div>
+        <h3>Which heart patients should be sent for more testing?</h3>
+        <div class="viz" aria-label="Of 43 sick patients in the test set, logistic regression misses 8 at a 0.50 cut-off, 7 at 0.30 and 3 at 0.15">
+          <div style="font-size:13px;color:var(--mut);margin-bottom:4px">The 43 sick patients in the test set, <span style="color:var(--cob);font-weight:600">caught</span> or <span style="color:var(--org);font-weight:600">missed</span> by logistic regression as the cut-off drops</div>
+          <div id="cuts"></div>
+        </div>
+        <dl>
+          <dt>Approach</dt><dd>Compared logistic regression and random forest in R on 297 Cleveland Clinic patients, with a 70/30 train/test split.</dd>
+          <dt>Result</dt><dd>Logistic regression won on every measure (AUC 0.914 vs. 0.889). A 0.15 cut-off caught 40 of 43 sick patients for 11 extra referrals. I recommended it as a referral aid, with the doctor deciding.</dd>
+        </dl>
+        <div class="chips"><span>R</span><span>Logistic regression</span><span>Random forest</span><span>ROC and AUC</span><span>caret</span></div>
+      </article>
+
+      <article class="card">
+        <div class="tag">Unsupervised learning · BZAN 6351, Fall 2026</div>
+        <h3>Which gifts do customers buy together?</h3>
+        <div class="viz" aria-label="The five most common product pairs and the share of all orders containing them">
+          <div style="font-size:13px;color:var(--mut);margin-bottom:4px">Most common product pairs, share of all 17,901 orders</div>
+          <div id="pairs"></div>
+          <p style="font-size:14px;margin:10px 0 0">Strongest rule: herb markers sell as a set, 96% confidence and lift 74.9.</p>
+        </div>
+        <dl>
+          <dt>Approach</dt><dd>Cleaned 541,909 invoice lines from a UK online gift retailer into 17,901 baskets and mined association rules with Apriori in R, tuning support and confidence down to 952 non-redundant rules.</dd>
+          <dt>Result</dt><dd>Recommended "frequently bought together" suggestions, discounted sets that prompt for missing pieces, and bundle promotions in early fall before the holiday peak.</dd>
+        </dl>
+        <div class="chips"><span>R</span><span>Apriori</span><span>arules</span><span>Market basket analysis</span><span>ggplot2</span></div>
+      </article>
+
+
+    </div>
+  </div>
+</section>
+
+<style>
+.skills{background:var(--pale)}
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:28px}
+.sk div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.sk b{font-family:"Space Grotesk",sans-serif;font-weight:600}
+.sk span{color:var(--mut)}
+@media(max-width:820px){.sk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.sk div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band skills" id="skills" aria-labelledby="st">
+  <div class="wrap">
+    <h2 id="st">Skills and tools</h2>
+    <div class="sk">
+      <div><b>Analysis</b><span>R, Microsoft Excel</span></div>
+      <div><b>Data cleaning in R</b><span>Missing and hidden-missing values, outliers and capping, recoding categories</span></div>
+      <div><b>Machine learning</b><span>Supervised learning (linear and logistic regression, random forest, model selection, train/test validation, ROC and AUC) and unsupervised learning (association rules with Apriori, clustering)</span></div>
+      <div><b>Statistics</b><span>ANOVA, regression diagnostics (VIF, residuals), log transformation</span></div>
+      <div><b>Visualization</b><span>Tableau, ggplot2</span></div>
+      <div><b>Communication</b><span>Microsoft PowerPoint, turning analysis into client-ready presentations</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px}
+.edu{border-top:1.5px solid var(--ink);padding-top:16px}
+.edu h3{font-size:19px;margin-bottom:4px}
+.edu .tag{margin-bottom:14px}
+.edu ul{margin:0;padding-left:18px;color:var(--mut)}
+.edu li{margin:4px 0}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about" aria-labelledby="at">
+  <div class="wrap about">
+    <div>
+      <h2 id="at" style="margin-bottom:18px">About me</h2>
+      <p>I'm pursuing an MS in Business Analytics at the University of Houston's C. T. Bauer College of Business, where my coursework has focused on supervised and unsupervised machine learning.</p>
+      <p>I want to build a career in consulting: taking a client's messy business question, finding what the data says, and presenting a recommendation they can act on. I'm looking for consulting internships and roles where analytics drives the advice.</p>
+    </div>
+    <div class="edu">
+      <h3>M.S. Business Analytics</h3>
+      <div class="tag">C. T. Bauer College of Business, University of Houston · Expected 2028</div>
+      <b style="font-size:15px">Relevant coursework</b>
+      <ul>
+        <li>Machine learning: supervised learning</li>
+        <li>Machine learning: unsupervised learning</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--band);color:#fff}
+.contact h2{margin-bottom:12px}
+.contact p{color:#e4e9ff}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.cl div{border-top:1.5px solid rgba(255,255,255,.6);padding-top:12px}
+.cl span{display:block;font-size:13px;color:#cfd8ff}
+.cl b{font-weight:600;overflow-wrap:anywhere}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mut)}
+@media(max-width:700px){.cl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact" aria-labelledby="ct">
+  <div class="wrap">
+    <h2 id="ct">Let's talk about data</h2>
+    <p>Open to consulting internships and roles, and always happy to talk about analytics.</p>
+    <div class="cl">
+      <div><span>Email</span><b><a href="mailto:abboudpierre10@gmail.com" style="color:#fff">abboudpierre10@gmail.com</a></b></div>
+      <div><span>LinkedIn</span><b><a href="https://www.linkedin.com/in/pierre-g-abboud" style="color:#fff">linkedin.com/in/pierre-g-abboud</a></b></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">Pierre Abboud · MS Business Analytics, UH Bauer · 2026</div></footer>
+
+<script>
+{
+
+  // Featured project: best adjusted R-squared by number of predictors (from the BZAN 6351 analysis)
+  const adj = [.0598, .0702, .0793, .084, .0857, .0869, .0879, .0885, .0888, .089];
+  const CH = 3;
+  const fs = document.getElementById('fitSvg');
+  const drawFit = () => {
+    const W = fs.clientWidth, H = fs.clientHeight;
+    if (!W || !H) return;
+    const L = 40, R = 6, T = 22, B = 26, top = .1;
+    const bw = (W - L - R) / adj.length;
+    const y = v => T + (top - v) / top * (H - T - B);
+    let g = '';
+    for (let v = 0; v <= top + 1e-9; v += .02) {
+      g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`;
+      g += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v.toFixed(2)}</text>`;
+    }
+    adj.forEach((v, i) => {
+      const x0 = L + i * bw + bw * .18, w = bw * .64;
+      g += `<rect x="${x0}" y="${y(v)}" width="${w}" height="${y(0) - y(v)}" fill="${i === CH ? 'var(--org)' : 'var(--cob)'}" fill-opacity="${i === CH ? 1 : .55}"/>`;
+      g += `<text x="${x0 + w / 2}" y="${H - 8}" text-anchor="middle">${i + 1}</text>`;
+      if (i === CH || i === adj.length - 1) g += `<text x="${x0 + w / 2}" y="${y(v) - 6}" text-anchor="middle" style="font-weight:600;fill:var(--ink)">${v.toFixed(3)}</text>`;
+    });
+    fs.innerHTML = g;
+  };
+  const roFit = new ResizeObserver(drawFit); roFit.observe(fs);
+
+  const eff = [['Cancer vs. circulatory', 1.3], ['Transfer vs. referral', 1.2], ['Age 80s vs. under 30', .7], ['One extra diagnosis', .36]];
+  document.getElementById('effects').innerHTML = eff.map(([n, v], k) =>
+    `<div class="row"><span>${n}</span><div><div class="bar${k === 0 ? ' alt' : ''}" style="width:${v / 1.3 * 100}%"></div></div><b>+${v}</b></div>`).join('');
+
+
+
+  // Heart disease project: missed sick patients (of 43) by cut-off, logistic regression
+  const cuts = [['0.50', 8, 39], ['0.30', 7, 42], ['0.15', 3, 50]];
+  document.getElementById('cuts').innerHTML = cuts.map(([c, m, r]) =>
+    `<div class="cut"><div><b>Cut-off ${c}</b><span>${m} missed · ${r} referred</span></div><div class="units">${Array.from({length: 43}, (_, i) => `<i${i >= 43 - m ? ' class="m"' : ''}></i>`).join('')}</div></div>`).join('');
+
+
+
+  // Market basket project: top distinct rules by support (share of orders) and lift
+  const pairs = [['Pink polkadot jumbo bag', 'red retrospot jumbo bag', 4.4, 6.3], ['Roses Regency teacup', 'green Regency teacup', 3.9, 14.1], ['Suki jumbo storage bag', 'red retrospot jumbo bag', 3.9, 5.7], ['Red paisley jumbo shopper', 'red retrospot jumbo bag', 3.7, 5.4], ['Pink Regency teacup', 'green Regency teacup', 3.2, 15.8]];
+  document.getElementById('pairs').innerHTML = pairs.map(([x, y, sp, l]) =>
+    `<div class="pair"><div>${x} → ${y}</div><div class="pb"><div><i style="width:${sp / 4.4 * 100}%"></i></div><b>${sp}%</b><span>lift ${l}</span></div></div>`).join('');
+}
+</script>
+</body>
+</html>
